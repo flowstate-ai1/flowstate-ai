@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowState AI — L'IA qui libère vos agents</title>
+<meta name="description" content="Agence IA spécialisée immobilier. Automatisez vos emails, devis et relances. Gagnez 5h par semaine. Belgique & France.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 0 80px;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,107,255,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; animation: pulse-glow 4s ease-in-out infinite;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  top: 20%; right: 10%;
+  pointer-events: none; animation: float 6s ease-in-out infinite;
+}
+
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+
+.hero-badge { margin-bottom: 24px; animation: fadeUp 0.6s ease both; }
+.hero-title {
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em; margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title .line2 { color: var(--blue2); }
+.hero-title .line3 {
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 17px; color: var(--muted); line-height: 1.7;
+  max-width: 460px; margin-bottom: 40px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.hero-trust {
+  margin-top: 48px; display: flex; align-items: center; gap: 16px;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.hero-trust-text { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.hero-trust-stars { color: #FFB800; font-size: 14px; letter-spacing: 2px; }
+
+/* Hero visual */
+.hero-visual {
+  position: relative; animation: fadeIn 1s 0.3s ease both;
+}
+.hero-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(26,107,255,0.08); filter: blur(40px);
+}
+.hc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.hc-dots { display: flex; gap: 6px; }
+.hc-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hc-title { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
+
+.hc-flow { display: flex; flex-direction: column; gap: 10px; }
+.hc-step {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  animation: fadeUp 0.5s ease both;
+}
+.hc-step:nth-child(1){animation-delay:0.5s}
+.hc-step:nth-child(2){animation-delay:0.65s}
+.hc-step:nth-child(3){animation-delay:0.8s}
+.hc-step:nth-child(4){animation-delay:0.95s}
+
+.hc-step-icon { font-size: 20px; flex-shrink: 0; }
+.hc-step-info { flex: 1; }
+.hc-step-label { font-size: 13px; font-weight: 600; color: var(--white); }
+.hc-step-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 2px; }
+.hc-step-status {
+  font-family: var(--mono); font-size: 10px; padding: 3px 9px;
+  border-radius: 6px; flex-shrink: 0;
+}
+.status-done  { background: rgba(0,229,122,0.12); color: var(--green); }
+.status-live  { background: rgba(26,107,255,0.12); color: var(--blue2); }
+.status-ai    { background: rgba(0,212,255,0.12); color: var(--cyan); }
+
+.hc-metric {
+  display: flex; gap: 10px; margin-top: 14px;
+}
+.hc-metric-item {
+  flex: 1; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; text-align: center;
+}
+.hc-metric-val { font-size: 24px; font-weight: 800; color: var(--white); }
+.hc-metric-val.green { color: var(--green); }
+.hc-metric-label { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 4px; }
+
+/* ── STATS BAND ── */
+.stats-band {
+  padding: 60px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.stat-item {
+  text-align: center; padding: 0 32px;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-size: 48px; font-weight: 800;
+  background: linear-gradient(135deg, var(--white), var(--blue2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; line-height: 1;
+}
+.stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; letter-spacing: 0.1em; }
+
+/* ── HOW IT WORKS ── */
+.how { padding: 120px 0; }
+.section-header { text-align: center; margin-bottom: 72px; }
+.section-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--blue2); text-transform: uppercase; margin-bottom: 16px; display: block; }
+.section-title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.section-sub { font-size: 16px; color: var(--muted); margin-top: 16px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.step-card:hover { border-color: var(--blue); transform: translateY(-6px); }
+.step-card::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(26,107,255,0.06); filter: blur(30px);
+  transition: opacity 0.3s;
+}
+.step-num {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+  color: var(--blue); margin-bottom: 20px; display: block;
+}
+.step-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+.step-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.step-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* ── SERVICES PREVIEW ── */
+.services-preview { padding: 0 0 120px; }
+.services-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.srv-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s;
+  text-decoration: none; color: inherit;
+}
+.srv-card:hover { border-color: var(--blue2); transform: translateY(-4px); }
+.srv-icon {
+  width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.srv-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.srv-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+.srv-price { font-family: var(--mono); font-size: 14px; color: var(--blue2); font-weight: 500; }
+.srv-arrow { margin-left: auto; font-size: 20px; color: var(--border); transition: color 0.2s, transform 0.2s; flex-shrink: 0; align-self: center; }
+.srv-card:hover .srv-arrow { color: var(--blue2); transform: translateX(4px); }
+
+/* ── TESTIMONIAL / CTA ── */
+.cta-section { padding: 80px 0 120px; }
+.cta-box {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 28px; padding: 72px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: ''; position: absolute;
+  top: -100px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,107,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+.cta-title span { color: var(--blue2); }
+.cta-sub { font-size: 16px; color: var(--muted); margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-note { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { display: none; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 24px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .services-row { grid-template-columns: 1fr; }
+  .cta-box { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">FlowState<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="about.html" class="nav-link">À propos</a>
+    <a href="contact.html" class="nav-cta">Audit gratuit →</a>
+  </div>
+  <div class="nav-hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">À propos</a>
+  <a href="contact.html" style="color:var(--blue2)">Audit gratuit →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <div class="badge"><div class="badge-dot"></div> Agence IA · Immobilier · Belgique & France</div>
+        </div>
+        <h1 class="hero-title">
+          L'IA qui<br>
+          <span class="line2">libère</span><br>
+          <span class="line3">vos agents.</span>
+        </h1>
+        <p class="hero-sub">
+          Automatisez vos emails, devis et relances grâce à l'intelligence artificielle. Vos agents gagnent 5h par semaine. Vous, vous fermez plus de ventes.
+        </p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary">⚡ Audit gratuit — 20 min</a>
+          <a href="services.html" class="btn btn-outline">Voir les services →</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-stars">★★★★★</div>
+          <div class="hero-trust-text">Audit gratuit · Sans engagement · Livraison en 5-10 jours</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hc-header">
+            <div class="hc-dots">
+              <div class="hc-dot" style="background:#FF5F57"></div>
+              <div class="hc-dot" style="background:#FFBD2E"></div>
+              <div class="hc-dot" style="background:#28C840"></div>
+            </div>
+            <div class="hc-title">flowstate_automation.flow</div>
+          </div>
+          <div class="hc-flow">
+            <div class="hc-step">
+              <div class="hc-step-icon">📧</div>
+              <div class="hc-step-info">
+                <div class="hc-step-label">Email reçu — Prospect chaud</div>
+                <div class="hc-step-sub">agence@immo.be → FlowState IA</div>
+              </div>
+              <div class="hc-step-status status-done">✓ Reçu</div>
+            </div>
+            <div class="hc-step">
+              <div class="hc-step-icon">🤖</div>
+              <div class="hc-step-info">
+                <div class="hc-step-label">Analyse & scoring ChatGPT</div>
+                <div class="hc-step-sub">Score : 9/10 — Lead très chaud</div>
+              </div>
+              <div class="hc-step-status status-ai">IA</div>
+            </div>
+            <div class="hc-step">
+              <div class="hc-step-icon">📋</div>
+              <div class="hc-step-info">
+                <div class="hc-step-label">Devis PDF généré & envoyé</div>
+                <div class="hc-step-sub">En 30 secondes · Automatique</div>
+              </div>
+              <div class="hc-step-status status-done">✓ Envoyé</div>
+            </div>
+            <div class="hc-step">
+              <div class="hc-step-icon">🔔</div>
+              <div class="hc-step-info">
+                <div class="hc-step-label">Agent notifié en priorité</div>
+                <div class="hc-step-sub">WhatsApp + Email résumé</div>
+              </div>
+              <div class="hc-step-status status-live">Live</div>
+            </div>
+          </div>
+          <div class="hc-metric">
+            <div class="hc-metric-item">
+              <div class="hc-metric-val green">+5h</div>
+              <div class="hc-metric-label">Gagnées / semaine</div>
+            </div>
+            <div class="hc-metric-item">
+              <div class="hc-metric-val">30s</div>
+              <div class="hc-metric-label">Temps de réponse</div>
+            </div>
+            <div class="hc-metric-item">
+              <div class="hc-metric-val">0</div>
+              <div class="hc-metric-label">Leads perdus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-target="5" data-suffix="h">0h</span></div>
+        <div class="stat-label">Gagnées par semaine</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-target="30" data-suffix="s">0s</span></div>
+        <div class="stat-label">Temps de réponse moyen</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-target="4" data-suffix="">0</span></div>
+        <div class="stat-label">Services disponibles</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-target="10" data-suffix="j">0j</span></div>
+        <div class="stat-label">Délai de livraison max</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Comment ça marche</span>
+      <h2 class="section-title">De l'audit à la livraison<br>en moins de 10 jours.</h2>
+      <p class="section-sub">Un process simple, transparent et rapide. Sans jargon, sans surprise.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <span class="step-num">ÉTAPE 01</span>
+        <span class="step-icon">🎯</span>
+        <div class="step-title">Audit gratuit 20 min</div>
+        <div class="step-desc">On analyse ensemble vos processus actuels. On identifie ce qui peut être automatisé et ce qui vous fait perdre le plus de temps.</div>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">ÉTAPE 02</span>
+        <span class="step-icon">⚙️</span>
+        <div class="step-title">Création de l'automatisation</div>
+        <div class="step-desc">On construit le système sur mesure avec n8n et ChatGPT. Vous suivez l'avancement en temps réel. Livraison en 3 à 10 jours.</div>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">ÉTAPE 03</span>
+        <span class="step-icon">🚀</span>
+        <div class="step-title">Lancement & formation</div>
+        <div class="step-desc">On active le système, on vous forme en 30 minutes et on reste disponibles pour toute question. Votre agence tourne en automatique.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nos services</span>
+      <h2 class="section-title">Tout ce dont votre agence<br>a besoin pour automatiser.</h2>
+    </div>
+    <div class="services-row">
+      <a href="services.html" class="srv-card reveal">
+        <div class="srv-icon" style="background:rgba(26,107,255,0.12)">📧</div>
+        <div>
+          <div class="srv-title">Répondeur Email IA</div>
+          <div class="srv-desc">ChatGPT répond automatiquement à vos emails entrants. Votre agent reçoit juste un résumé quotidien.</div>
+          <div class="srv-price">À partir de 299 €</div>
+        </div>
+        <div class="srv-arrow">→</div>
+      </a>
+      <a href="services.html" class="srv-card reveal">
+        <div class="srv-icon" style="background:rgba(0,212,255,0.12)">📋</div>
+        <div>
+          <div class="srv-title">Générateur de Devis Auto</div>
+          <div class="srv-desc">Formulaire → PDF → Email en 30 secondes. Zéro intervention humaine sur vos devis.</div>
+          <div class="srv-price">À partir de 349 €</div>
+        </div>
+        <div class="srv-arrow">→</div>
+      </a>
+      <a href="services.html" class="srv-card reveal">
+        <div class="srv-icon" style="background:rgba(0,229,122,0.12)">🔔</div>
+        <div>
+          <div class="srv-title">Système de Relance Auto</div>
+          <div class="srv-desc">Plus jamais un prospect perdu. Des relances personnalisées envoyées aux bons moments automatiquement.</div>
+          <div class="srv-price">À partir de 249 €</div>
+        </div>
+        <div class="srv-arrow">→</div>
+      </a>
+      <a href="services.html" class="srv-card reveal">
+        <div class="srv-icon" style="background:rgba(255,140,0,0.12)">🎯</div>
+        <div>
+          <div class="srv-title">Scoring de Prospects IA</div>
+          <div class="srv-desc">Chaque demande est analysée et scorée par l'IA. Vos agents savent instantanément où concentrer leur énergie.</div>
+          <div class="srv-price">À partir de 399 €</div>
+        </div>
+        <div class="srv-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="badge" style="margin-bottom:24px;display:inline-flex"><div class="badge-dot"></div> Audit 100% gratuit · Sans engagement</div>
+      <h2 class="cta-title">Prêt à gagner <span>5h par semaine</span> ?</h2>
+      <p class="cta-sub">Réservez votre audit gratuit de 20 minutes. On vous dit exactement ce qu'on peut automatiser chez vous — sans engagement.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-primary">⚡ Réserver mon audit gratuit</a>
+        <a href="services.html" class="btn btn-outline">Voir les tarifs →</a>
+      </div>
+      <p class="cta-note">Réponse garantie sous 24h · Belgique & France</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text" style="font-family:var(--display);font-size:16px;font-weight:800;color:var(--white)">FlowState<span style="color:var(--blue2)">AI</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Accueil</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">À propos</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 FlowState AI · Belgique · contact@flowstate-ai.be</div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

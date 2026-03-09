@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — FlowState AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { padding:160px 0 100px; }
+.about-hero-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-title { font-size:clamp(36px,5vw,60px); font-weight:800; letter-spacing:-0.03em; margin-bottom:20px; line-height:1.1; }
+.about-title span { color:var(--blue2); }
+.about-intro { font-size:17px; color:var(--muted); line-height:1.8; margin-bottom:32px; }
+.about-tags { display:flex; flex-wrap:wrap; gap:10px; }
+.about-tag { background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:7px 16px; font-family:var(--mono); font-size:11px; color:var(--muted); }
+
+/* Founder card */
+.founder-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:24px; padding:40px;
+  position:relative; overflow:hidden;
+}
+.founder-card::before {
+  content:''; position:absolute;
+  top:-60px; right:-60px; width:200px; height:200px;
+  border-radius:50%; background:rgba(26,107,255,0.07); filter:blur(40px);
+}
+.founder-avatar {
+  width:80px; height:80px; border-radius:20px;
+  background:linear-gradient(135deg, var(--blue), var(--cyan));
+  display:flex; align-items:center; justify-content:center;
+  font-size:36px; margin-bottom:20px;
+}
+.founder-name { font-size:22px; font-weight:800; margin-bottom:4px; }
+.founder-role { font-family:var(--mono); font-size:11px; color:var(--blue2); margin-bottom:20px; letter-spacing:0.1em; }
+.founder-bio { font-size:14px; color:var(--muted); line-height:1.75; }
+.founder-stat { margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.f-stat { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px; text-align:center; }
+.f-stat-num { font-size:24px; font-weight:800; color:var(--white); }
+.f-stat-label { font-family:var(--mono); font-size:9px; color:var(--muted); margin-top:4px; }
+
+/* Story */
+.story { padding:80px 0; }
+.story-grid { display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start; }
+.story-label { font-family:var(--mono); font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--blue2); position:sticky; top:100px; }
+.story-content {}
+.story-block { margin-bottom:48px; padding-bottom:48px; border-bottom:1px solid var(--border); }
+.story-block:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.story-year { font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:10px; }
+.story-heading { font-size:22px; font-weight:700; margin-bottom:14px; }
+.story-text { font-size:15px; color:var(--muted); line-height:1.8; }
+.story-highlight { color:var(--white); font-weight:600; }
+
+/* Values */
+.values { padding:0 0 80px; }
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.value-card { background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:32px; transition:border-color 0.3s; }
+.value-card:hover { border-color:var(--blue2); }
+.value-icon { font-size:32px; margin-bottom:16px; display:block; }
+.value-title { font-size:17px; font-weight:700; margin-bottom:10px; }
+.value-desc { font-size:13px; color:var(--muted); line-height:1.7; }
+
+/* Tools */
+.tools { padding:0 0 100px; }
+.tools-grid { display:flex; flex-wrap:wrap; gap:12px; }
+.tool-pill {
+  display:flex; align-items:center; gap:10px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:12px; padding:12px 20px;
+  transition: border-color 0.2s;
+}
+.tool-pill:hover { border-color:var(--blue2); }
+.tool-icon { font-size:20px; }
+.tool-name { font-size:14px; font-weight:600; }
+.tool-desc { font-family:var(--mono); font-size:10px; color:var(--muted); }
+
+@media(max-width:900px){
+  .about-hero-inner { grid-template-columns:1fr; }
+  .story-grid { grid-template-columns:1fr; }
+  .story-label { position:static; margin-bottom:24px; }
+  .values-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">FlowState<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="about.html" class="nav-link">À propos</a>
+    <a href="contact.html" class="nav-cta">Audit gratuit →</a>
+  </div>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Accueil</a><a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a><a href="about.html">À propos</a>
+  <a href="contact.html" style="color:var(--blue2)">Audit gratuit →</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="about-hero-inner">
+      <div class="reveal">
+        <div class="badge" style="margin-bottom:20px;display:inline-flex"><div class="badge-dot"></div> Fondé en 2025 · Belgique</div>
+        <h1 class="about-title">L'automatisation IA,<br><span>sans la complexité.</span></h1>
+        <p class="about-intro">FlowState AI est né d'une conviction simple : les agences immobilières perdent des heures chaque semaine sur des tâches que l'IA peut faire mieux et plus vite. On est là pour changer ça.</p>
+        <div class="about-tags">
+          <div class="about-tag">🇧🇪 Belgique & France</div>
+          <div class="about-tag">🤖 n8n · ChatGPT</div>
+          <div class="about-tag">🏠 100% immobilier</div>
+          <div class="about-tag">⚡ Livraison rapide</div>
+        </div>
+      </div>
+      <div class="founder-card reveal">
+        <div class="founder-avatar">⚡</div>
+        <div class="founder-name">Maël — Fondateur</div>
+        <div class="founder-role">CEO · FLOWSTATE AI</div>
+        <div class="founder-bio">Passionné par l'IA et l'automatisation depuis mes 14 ans. J'ai lancé FlowState AI à 15 ans avec une conviction : les agences immo méritent des outils qui travaillent pour elles, pas l'inverse. Je construis des systèmes qui font gagner du temps — vraiment.</div>
+        <div class="founder-stat">
+          <div class="f-stat">
+            <div class="f-stat-num">15</div>
+            <div class="f-stat-label">Ans · Fondateur</div>
+          </div>
+          <div class="f-stat">
+            <div class="f-stat-num">🇧🇪</div>
+            <div class="f-stat-label">Belgique</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-label">Notre histoire</div>
+      <div class="story-content">
+        <div class="story-block reveal">
+          <div class="story-year">2024</div>
+          <div class="story-heading">La découverte</div>
+          <div class="story-text">En voyant des agences immo perdre des heures sur les mêmes emails répétitifs, j'ai commencé à me demander : <span class="story-highlight">et si une IA pouvait faire ça automatiquement ?</span> J'ai commencé à apprendre Make.com, ChatGPT API, et les outils no-code d'automatisation.</div>
+        </div>
+        <div class="story-block reveal">
+          <div class="story-year">2025</div>
+          <div class="story-heading">Le lancement</div>
+          <div class="story-text">FlowState AI est lancé avec une mission claire : <span class="story-highlight">rendre l'automatisation IA accessible aux agences immobilières belges et françaises</span>, sans les prix prohibitifs des grandes agences tech. Des résultats concrets, des tarifs honnêtes, une livraison rapide.</div>
+        </div>
+        <div class="story-block reveal">
+          <div class="story-year">Demain</div>
+          <div class="story-heading">La vision</div>
+          <div class="story-text">Devenir <span class="story-highlight">la référence IA de l'immobilier en Belgique et en France</span>. Puis transformer FlowState AI en SaaS — un outil que n'importe quelle agence peut utiliser seule, sans passer par nous. L'automatisation pour tous.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">Nos valeurs</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">Ce en quoi on croit</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="value-icon">🎯</span>
+        <div class="value-title">Résultats concrets</div>
+        <div class="value-desc">On ne vend pas de la technologie pour la technologie. On livre des systèmes qui font gagner du temps mesurable — en heures, pas en promesses.</div>
+      </div>
+      <div class="value-card reveal">
+        <span class="value-icon">💬</span>
+        <div class="value-title">Transparence totale</div>
+        <div class="value-desc">Prix clairs, délais honnêtes, zéro jargon. On explique ce qu'on fait, pourquoi on le fait, et on vous tient informés à chaque étape.</div>
+      </div>
+      <div class="value-card reveal">
+        <span class="value-icon">⚡</span>
+        <div class="value-title">Rapidité d'exécution</div>
+        <div class="value-desc">Pendant que les autres agences prennent 2 mois, on livre en 10 jours maximum. Votre temps a de la valeur — on le respecte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">Nos outils</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">La stack technique</h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-pill reveal">
+        <div class="tool-icon">⚙️</div>
+        <div><div class="tool-name">n8n</div><div class="tool-desc">Automatisation principale</div></div>
+      </div>
+      <div class="tool-pill reveal">
+        <div class="tool-icon">🤖</div>
+        <div><div class="tool-name">ChatGPT API</div><div class="tool-desc">Intelligence artificielle</div></div>
+      </div>
+      <div class="tool-pill reveal">
+        <div class="tool-icon">📊</div>
+        <div><div class="tool-name">Airtable</div><div class="tool-desc">Base de données</div></div>
+      </div>
+      <div class="tool-pill reveal">
+        <div class="tool-icon">📋</div>
+        <div><div class="tool-name">Google Sheets</div><div class="tool-desc">Tableaux de bord</div></div>
+      </div>
+      <div class="tool-pill reveal">
+        <div class="tool-icon">💬</div>
+        <div><div class="tool-name">Voiceflow</div><div class="tool-desc">Chatbots IA</div></div>
+      </div>
+      <div class="tool-pill reveal">
+        <div class="tool-icon">📧</div>
+        <div><div class="tool-name">Gmail / Outlook</div><div class="tool-desc">Intégration email</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo-icon">⚡</div>
+    <div style="font-family:var(--display);font-size:16px;font-weight:800;color:var(--white)">FlowState<span style="color:var(--blue2)">AI</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Accueil</a><a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a><a href="about.html">À propos</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 FlowState AI · Belgique · contact@flowstate-ai.be</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

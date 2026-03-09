@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit gratuit — FlowState AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { padding:160px 0 60px; text-align:center; }
+.page-hero-title { font-size:clamp(36px,5vw,60px); font-weight:800; letter-spacing:-0.03em; margin-bottom:16px; }
+.page-hero-sub { font-size:17px; color:var(--muted); max-width:480px; margin:0 auto; line-height:1.7; }
+
+/* Contact layout */
+.contact-section { padding:0 0 100px; }
+.contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:48px; align-items:start; }
+
+/* Left info */
+.contact-info {}
+.info-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:20px; padding:36px; margin-bottom:20px;
+}
+.info-card-title { font-size:18px; font-weight:700; margin-bottom:20px; }
+.info-steps { display:flex; flex-direction:column; gap:16px; }
+.info-step { display:flex; gap:14px; align-items:flex-start; }
+.info-step-num {
+  width:32px; height:32px; flex-shrink:0;
+  background:rgba(26,107,255,0.12); border:1px solid rgba(26,107,255,0.3);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:12px; color:var(--blue2); font-weight:600;
+}
+.info-step-title { font-size:14px; font-weight:600; margin-bottom:4px; }
+.info-step-desc { font-size:12px; color:var(--muted); line-height:1.6; }
+
+.contact-details { display:flex; flex-direction:column; gap:12px; }
+.contact-detail {
+  display:flex; gap:14px; align-items:center;
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:12px; padding:14px 18px;
+  transition: border-color 0.2s;
+  text-decoration:none; color:inherit;
+}
+.contact-detail:hover { border-color:var(--blue2); }
+.cd-icon { font-size:20px; flex-shrink:0; }
+.cd-label { font-family:var(--mono); font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+.cd-value { font-size:14px; font-weight:600; color:var(--white); }
+
+/* Calendly widget */
+.calendly-wrap {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:24px; overflow:hidden; position:sticky; top:90px;
+}
+.calendly-header {
+  padding:28px 28px 20px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:14px;
+}
+.cal-icon { font-size:28px; }
+.cal-title { font-size:18px; font-weight:700; }
+.cal-sub { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:2px; }
+.calendly-placeholder {
+  padding:48px 28px; text-align:center;
+}
+.cal-placeholder-icon { font-size:48px; margin-bottom:16px; display:block; }
+.cal-placeholder-title { font-size:18px; font-weight:700; margin-bottom:10px; }
+.cal-placeholder-desc { font-size:14px; color:var(--muted); line-height:1.65; margin-bottom:28px; max-width:340px; margin-left:auto; margin-right:auto; }
+.cal-placeholder-note { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:16px; }
+
+/* Real Calendly embed */
+.calendly-inline-widget { min-width:320px; height:700px; }
+
+/* FAQ */
+.faq-section { padding:0 0 100px; }
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.faq-item {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; padding:28px;
+  transition: border-color 0.2s;
+}
+.faq-item:hover { border-color:var(--blue2); }
+.faq-q { font-size:15px; font-weight:700; margin-bottom:10px; }
+.faq-a { font-size:13px; color:var(--muted); line-height:1.7; }
+
+@media(max-width:900px){
+  .contact-grid { grid-template-columns:1fr; }
+  .faq-grid { grid-template-columns:1fr; }
+  .calendly-wrap { position:static; }
+}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">FlowState<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="about.html" class="nav-link">À propos</a>
+    <a href="contact.html" class="nav-cta">Audit gratuit →</a>
+  </div>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Accueil</a><a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a><a href="about.html">À propos</a>
+  <a href="contact.html" style="color:var(--blue2)">Audit gratuit →</a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="badge" style="margin-bottom:20px;display:inline-flex"><div class="badge-dot"></div> 100% gratuit · Sans engagement</div>
+    <h1 class="page-hero-title">Réservez votre <span style="color:var(--blue2)">audit gratuit</span></h1>
+    <p class="page-hero-sub">20 minutes pour identifier ce qu'on peut automatiser dans votre agence. Gratuit, sans engagement, avec des solutions concrètes.</p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT -->
+      <div>
+        <div class="info-card reveal">
+          <div class="info-card-title">🎯 Comment ça se passe ?</div>
+          <div class="info-steps">
+            <div class="info-step">
+              <div class="info-step-num">01</div>
+              <div>
+                <div class="info-step-title">Vous réservez un créneau</div>
+                <div class="info-step-desc">Choisissez l'heure qui vous convient dans le calendrier. Confirmation immédiate par email.</div>
+              </div>
+            </div>
+            <div class="info-step">
+              <div class="info-step-num">02</div>
+              <div>
+                <div class="info-step-title">On analyse ensemble (20 min)</div>
+                <div class="info-step-desc">On passe en revue vos processus actuels. Emails, devis, relances — on identifie ce qui prend le plus de temps.</div>
+              </div>
+            </div>
+            <div class="info-step">
+              <div class="info-step-num">03</div>
+              <div>
+                <div class="info-step-title">On vous propose un plan</div>
+                <div class="info-step-desc">Vous repartez avec un plan d'automatisation concret et un devis. Sans pression, sans engagement.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-details">
+          <a href="mailto:contact@flowstate-ai.be" class="contact-detail reveal">
+            <div class="cd-icon">📧</div>
+            <div>
+              <div class="cd-label">Email</div>
+              <div class="cd-value">contact@flowstate-ai.be</div>
+            </div>
+          </a>
+          <a href="https://instagram.com/flowstate.ai" class="contact-detail reveal">
+            <div class="cd-icon">📱</div>
+            <div>
+              <div class="cd-label">Instagram</div>
+              <div class="cd-value">@flowstate.ai</div>
+            </div>
+          </a>
+          <div class="contact-detail reveal">
+            <div class="cd-icon">📍</div>
+            <div>
+              <div class="cd-label">Localisation</div>
+              <div class="cd-value">Belgique · Disponible en visio partout</div>
+            </div>
+          </div>
+          <div class="contact-detail reveal">
+            <div class="cd-icon">⏱</div>
+            <div>
+              <div class="cd-label">Réponse garantie</div>
+              <div class="cd-value">Sous 24h maximum</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — Calendly -->
+      <div class="calendly-wrap reveal">
+        <div class="calendly-header">
+          <div class="cal-icon">📅</div>
+          <div>
+            <div class="cal-title">Réserver un audit gratuit</div>
+            <div class="cal-sub">20 min · Gratuit · Sans engagement</div>
+          </div>
+        </div>
+
+        <!-- 
+          ⚡ POUR ACTIVER CALENDLY :
+          1. Crée un compte sur calendly.com (gratuit)
+          2. Crée un event "Audit FlowState AI — 20 min"
+          3. Remplace "TON-USERNAME" ci-dessous par ton nom Calendly
+          4. Décommente la ligne et supprime le placeholder
+        -->
+        <!-- <div class="calendly-inline-widget" data-url="https://calendly.com/TON-USERNAME/audit-flowstate" style="min-width:320px;height:700px;"></div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script> -->
+
+        <!-- PLACEHOLDER (à remplacer par le vrai Calendly) -->
+        <div class="calendly-placeholder">
+          <span class="cal-placeholder-icon">📅</span>
+          <div class="cal-placeholder-title">Calendly à connecter</div>
+          <div class="cal-placeholder-desc">
+            Crée ton compte sur <strong style="color:var(--white)">calendly.com</strong> gratuitement, puis remplace le lien dans le code pour activer la réservation en ligne.
+          </div>
+          <a href="mailto:contact@flowstate-ai.be" class="btn btn-primary">
+            📧 Contacter par email en attendant
+          </a>
+          <div class="cal-placeholder-note">
+            Réponse garantie sous 24h · contact@flowstate-ai.be
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">Questions fréquentes</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">Tout ce que vous voulez savoir</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <div class="faq-q">L'audit est vraiment gratuit ?</div>
+        <div class="faq-a">Oui, 100% gratuit et sans engagement. On analyse ensemble vos processus et vous proposons un plan. Vous êtes libre d'accepter ou non.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Combien de temps dure la livraison ?</div>
+        <div class="faq-a">Entre 3 et 10 jours selon le service. Le système de relance automatique prend 3-5 jours, le pack Pro complet jusqu'à 10 jours.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Est-ce que je dois avoir des compétences techniques ?</div>
+        <div class="faq-a">Absolument pas. On s'occupe de tout. Une formation de 30 min à 2h est incluse pour que vous sachiez utiliser le système qu'on vous livre.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Comment se passe le paiement ?</div>
+        <div class="faq-a">50% à la signature du contrat, 50% à la livraison. Virement bancaire ou PayPal. La maintenance est facturée le 1er de chaque mois.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Et si le système ne fonctionne pas ?</div>
+        <div class="faq-a">On corrige gratuitement dans les 14 jours suivant la livraison si quelque chose ne fonctionne pas comme convenu. C'est notre garantie.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Vous intervenez aussi en France ?</div>
+        <div class="faq-a">Oui. On intervient à distance dans toute la Belgique et la France. La visio remplace parfaitement le présentiel pour ce type de service.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo-icon">⚡</div>
+    <div style="font-family:var(--display);font-size:16px;font-weight:800;color:var(--white)">FlowState<span style="color:var(--blue2)">AI</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Accueil</a><a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a><a href="about.html">À propos</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 FlowState AI · Belgique · contact@flowstate-ai.be</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

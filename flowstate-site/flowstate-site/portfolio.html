@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — FlowState AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { padding:160px 0 80px; text-align:center; }
+.page-hero-title { font-size:clamp(36px,5vw,64px); font-weight:800; letter-spacing:-0.03em; margin-bottom:16px; }
+.page-hero-sub { font-size:17px; color:var(--muted); max-width:520px; margin:0 auto; line-height:1.7; }
+
+/* Coming soon zone */
+.coming-soon {
+  padding: 0 0 80px;
+}
+.cs-box {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 24px; padding: 80px 48px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cs-box::before {
+  content:''; position:absolute;
+  top:-100px; left:50%; transform:translateX(-50%);
+  width:500px; height:400px; border-radius:50%;
+  background:radial-gradient(circle, rgba(26,107,255,0.07) 0%, transparent 70%);
+}
+.cs-icon { font-size:64px; margin-bottom:24px; display:block; animation:float 3s ease-in-out infinite; }
+.cs-title { font-size:clamp(24px,3vw,40px); font-weight:800; margin-bottom:16px; }
+.cs-sub { font-size:16px; color:var(--muted); max-width:440px; margin:0 auto 40px; line-height:1.7; }
+
+/* What's coming */
+.upcoming { padding:0 0 120px; }
+.upcoming-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.upcoming-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:20px; padding:32px;
+  transition: border-color 0.3s;
+}
+.upcoming-card:hover { border-color:var(--blue2); }
+.upcoming-icon { font-size:32px; margin-bottom:16px; display:block; }
+.upcoming-type { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue2); margin-bottom:10px; }
+.upcoming-title { font-size:17px; font-weight:700; margin-bottom:10px; }
+.upcoming-desc { font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:16px; }
+.upcoming-status { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; }
+.status-dot { width:6px; height:6px; border-radius:50%; }
+.in-progress { color:var(--cyan); }
+.in-progress .status-dot { background:var(--cyan); box-shadow:0 0 8px var(--cyan); animation:blink 1.5s ease-in-out infinite; }
+.planned { color:var(--muted); }
+.planned .status-dot { background:var(--muted); }
+
+/* CTA */
+.portfolio-cta { padding:0 0 100px; }
+.cta-box {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:24px; padding:56px; text-align:center;
+}
+.cta-title { font-size:clamp(24px,3vw,40px); font-weight:800; margin-bottom:16px; }
+.cta-title span { color:var(--blue2); }
+.cta-sub { font-size:15px; color:var(--muted); margin-bottom:36px; max-width:440px; margin-left:auto; margin-right:auto; }
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">FlowState<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="about.html" class="nav-link">À propos</a>
+    <a href="contact.html" class="nav-cta">Audit gratuit →</a>
+  </div>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">À propos</a>
+  <a href="contact.html" style="color:var(--blue2)">Audit gratuit →</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="badge" style="margin-bottom:20px;display:inline-flex"><div class="badge-dot"></div> En cours de construction</div>
+    <h1 class="page-hero-title">Notre <span style="color:var(--blue2)">Portfolio</span></h1>
+    <p class="page-hero-sub">FlowState AI vient de se lancer. Les premiers projets clients arrivent bientôt. En attendant, voici ce qu'on construit.</p>
+  </div>
+</div>
+
+<!-- COMING SOON -->
+<section class="coming-soon">
+  <div class="container">
+    <div class="cs-box reveal">
+      <span class="cs-icon">🚀</span>
+      <h2 class="cs-title">Les premiers cas clients arrivent.</h2>
+      <p class="cs-sub">On travaille sur nos premières automatisations. Chaque projet livré sera documenté ici avec les résultats concrets obtenus pour l'agence.</p>
+      <a href="contact.html" class="btn btn-primary">Devenir notre premier client →</a>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING PROJECTS -->
+<section class="upcoming">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">Ce qui arrive bientôt</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">Projets en cours & planifiés</h2>
+    </div>
+    <div class="upcoming-grid">
+
+      <div class="upcoming-card reveal">
+        <span class="upcoming-icon">📧</span>
+        <div class="upcoming-type">Répondeur Email</div>
+        <div class="upcoming-title">Agence Immo Bruxelles</div>
+        <div class="upcoming-desc">Automatisation complète des réponses email entrants + scoring des prospects pour une agence de 3 agents à Bruxelles.</div>
+        <div class="upcoming-status in-progress"><div class="status-dot"></div> En cours</div>
+      </div>
+
+      <div class="upcoming-card reveal">
+        <span class="upcoming-icon">📋</span>
+        <div class="upcoming-type">Générateur de Devis</div>
+        <div class="upcoming-title">Réseau Agences — France</div>
+        <div class="upcoming-desc">Système de devis automatique connecté au site web d'un réseau de 5 agences immobilières dans le sud de la France.</div>
+        <div class="upcoming-status planned"><div class="status-dot"></div> Planifié</div>
+      </div>
+
+      <div class="upcoming-card reveal">
+        <span class="upcoming-icon">🎯</span>
+        <div class="upcoming-type">Pack Pro Complet</div>
+        <div class="upcoming-title">Agence Premium Liège</div>
+        <div class="upcoming-desc">Déploiement des 4 services FlowState AI pour une agence haut de gamme à Liège. Email + Devis + Relance + Scoring.</div>
+        <div class="upcoming-status planned"><div class="status-dot"></div> Planifié</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="portfolio-cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2 class="cta-title">Votre agence pourrait être<br><span>la première du portfolio.</span></h2>
+      <p class="cta-sub">On offre une réduction spéciale aux premiers clients en échange d'un témoignage. C'est le moment.</p>
+      <a href="contact.html" class="btn btn-primary">⚡ Réserver mon audit gratuit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo-icon">⚡</div>
+    <div style="font-family:var(--display);font-size:16px;font-weight:800;color:var(--white)">FlowState<span style="color:var(--blue2)">AI</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Accueil</a><a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a><a href="about.html">À propos</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 FlowState AI · Belgique · contact@flowstate-ai.be</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

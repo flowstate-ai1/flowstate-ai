@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services & Tarifs — FlowState AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { padding: 160px 0 80px; text-align: center; }
+.page-hero-title { font-size: clamp(36px,5vw,64px); font-weight:800; letter-spacing:-0.03em; margin-bottom:16px; }
+.page-hero-sub { font-size:17px; color:var(--muted); max-width:520px; margin:0 auto; line-height:1.7; }
+
+/* Services */
+.services-section { padding: 80px 0; }
+.services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-bottom:80px; }
+
+.srv-full {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:24px; overflow:hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.srv-full:hover { border-color:var(--blue); transform:translateY(-4px); }
+.srv-full.featured { border-color:var(--blue); box-shadow:0 0 40px rgba(26,107,255,0.1); }
+
+.srv-head {
+  padding:32px; position:relative;
+  border-bottom:1px solid var(--border);
+}
+.srv-head-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+.srv-head-icon { font-size:36px; }
+.srv-popular { background:var(--blue); color:#fff; font-family:var(--mono); font-size:9px; letter-spacing:0.15em; padding:4px 10px; border-radius:20px; }
+.srv-head-name { font-size:22px; font-weight:800; margin-bottom:8px; }
+.srv-head-desc { font-size:14px; color:var(--muted); line-height:1.65; }
+
+.srv-body { padding:32px; }
+.srv-features { list-style:none; margin-bottom:28px; }
+.srv-features li { display:flex; gap:10px; font-size:14px; color:#8899BB; padding:7px 0; border-bottom:1px solid rgba(28,42,80,0.4); }
+.srv-features li:last-child { border-bottom:none; }
+.srv-features .chk { color:var(--green); flex-shrink:0; margin-top:1px; }
+
+.srv-pricing { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.srv-price-block {}
+.srv-price-label { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+.srv-price-amount { font-size:36px; font-weight:800; color:var(--white); }
+.srv-price-suffix { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.srv-price-delivery { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:4px; }
+
+/* Maintenance */
+.maint-section { padding:0 0 80px; }
+.maint-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.maint-full {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:20px; padding:36px;
+  display:flex; gap:24px; align-items:flex-start;
+  transition: border-color 0.3s;
+}
+.maint-full:hover { border-color:var(--blue2); }
+.maint-full-icon { font-size:40px; flex-shrink:0; }
+.maint-full-title { font-size:20px; font-weight:700; margin-bottom:8px; }
+.maint-full-desc { font-size:14px; color:var(--muted); line-height:1.65; margin-bottom:20px; }
+.maint-full-price { font-size:32px; font-weight:800; color:var(--cyan); }
+.maint-full-freq { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.maint-perks { list-style:none; margin-top:16px; }
+.maint-perks li { font-size:13px; color:#8899BB; padding:5px 0; display:flex; gap:8px; }
+.maint-perks .chk { color:var(--green); flex-shrink:0; }
+
+/* Packs */
+.packs-section { padding:0 0 80px; }
+.packs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.pack-full {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  transition: border-color 0.3s, transform 0.3s;
+  position:relative;
+}
+.pack-full:hover { border-color:var(--blue); transform:translateY(-4px); }
+.pack-full.best { border-color:var(--blue); box-shadow:0 0 40px rgba(26,107,255,0.15); }
+.pack-full-head { padding:28px 28px 20px; border-bottom:1px solid var(--border); }
+.pack-full-badge { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.pack-full-name { font-size:20px; font-weight:800; }
+.pack-full-tag { background:var(--blue); color:#fff; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:3px 9px; border-radius:20px; }
+.pack-full-tagline { font-size:13px; color:var(--muted); margin-bottom:16px; }
+.pack-full-price { font-size:36px; font-weight:800; }
+.pack-full-original { font-family:var(--mono); font-size:12px; color:var(--muted); text-decoration:line-through; }
+.pack-full-save { display:inline-block; background:rgba(0,229,122,0.12); color:var(--green); border:1px solid rgba(0,229,122,0.3); font-family:var(--mono); font-size:10px; padding:3px 9px; border-radius:4px; margin-top:6px; }
+.pack-full-body { padding:20px 28px 28px; }
+.pack-full-includes { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+.pack-full-features { list-style:none; }
+.pack-full-features li { font-size:13px; color:#8899BB; padding:5px 0; display:flex; gap:8px; }
+.pack-full-features .chk { color:var(--green); flex-shrink:0; }
+
+/* VS box */
+.vs-section { padding:0 0 100px; }
+.vs-box {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:24px; padding:56px;
+}
+.vs-inner { display:grid; grid-template-columns:1fr auto 1fr; gap:48px; align-items:center; }
+.vs-col-title { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:20px; }
+.vs-them .vs-col-title { color:var(--muted); }
+.vs-us .vs-col-title { color:var(--blue2); }
+.vs-row { display:flex; gap:12px; font-size:14px; padding:10px 0; border-bottom:1px solid rgba(28,42,80,0.4); align-items:center; }
+.vs-row:last-child { border-bottom:none; }
+.x { color:#FF5555; font-weight:700; flex-shrink:0; }
+.chk { color:var(--green); font-weight:700; flex-shrink:0; }
+.vs-mid-text { font-family:var(--mono); font-size:28px; font-weight:700; color:var(--border); text-align:center; }
+
+@media(max-width:768px){
+  .services-grid,.maint-grid,.packs-grid { grid-template-columns:1fr; }
+  .vs-inner { grid-template-columns:1fr; }
+  .vs-mid-text { display:none; }
+  .vs-box { padding:28px; }
+}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">FlowState<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a>
+    <a href="about.html" class="nav-link">À propos</a>
+    <a href="contact.html" class="nav-cta">Audit gratuit →</a>
+  </div>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">À propos</a>
+  <a href="contact.html" style="color:var(--blue2)">Audit gratuit →</a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="badge" style="margin-bottom:20px;display:inline-flex"><div class="badge-dot"></div> Tarifs transparents · Sans surprise</div>
+    <h1 class="page-hero-title">Services <span style="color:var(--blue2)">&amp; Tarifs</span></h1>
+    <p class="page-hero-sub">Des automatisations sur mesure pour agences immobilières. Prix clairs, livraison rapide, résultats garantis.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">01 — Services à l'unité</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">Choisissez ce dont vous avez besoin</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="srv-full reveal">
+        <div class="srv-head">
+          <div class="srv-head-top"><div class="srv-head-icon">📧</div></div>
+          <div class="srv-head-name">Répondeur Email IA</div>
+          <div class="srv-head-desc">ChatGPT analyse chaque email entrant et répond automatiquement avec les bonnes informations. Votre agent reçoit un résumé quotidien, c'est tout.</div>
+        </div>
+        <div class="srv-body">
+          <ul class="srv-features">
+            <li><span class="chk">✓</span>Connexion à votre boîte email existante</li>
+            <li><span class="chk">✓</span>Réponses personnalisées générées par ChatGPT</li>
+            <li><span class="chk">✓</span>Résumé quotidien pour l'agent</li>
+            <li><span class="chk">✓</span>Filtrage spam + classement par priorité</li>
+            <li><span class="chk">✓</span>Formation de 30 min incluse</li>
+          </ul>
+          <div class="srv-pricing">
+            <div class="srv-price-block">
+              <div class="srv-price-label">Création · Paiement unique</div>
+              <div><span class="srv-price-amount">299 €</span> <span class="srv-price-suffix">HT</span></div>
+              <div class="srv-price-delivery">⏱ Livraison 5-7 jours</div>
+            </div>
+            <a href="contact.html" class="btn btn-outline" style="font-size:13px;padding:11px 20px">Démarrer →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="srv-full featured reveal">
+        <div class="srv-head">
+          <div class="srv-head-top">
+            <div class="srv-head-icon">📋</div>
+            <div class="srv-popular">⭐ Le + demandé</div>
+          </div>
+          <div class="srv-head-name">Générateur de Devis Auto</div>
+          <div class="srv-head-desc">Le prospect remplit un formulaire → Make génère un PDF de devis → l'envoie par email en 30 secondes. Zéro intervention humaine.</div>
+        </div>
+        <div class="srv-body">
+          <ul class="srv-features">
+            <li><span class="chk">✓</span>Formulaire de demande sur mesure</li>
+            <li><span class="chk">✓</span>Génération PDF automatique et branded</li>
+            <li><span class="chk">✓</span>Envoi email instantané au prospect</li>
+            <li><span class="chk">✓</span>Notification agent en temps réel</li>
+            <li><span class="chk">✓</span>Dashboard des devis envoyés</li>
+          </ul>
+          <div class="srv-pricing">
+            <div class="srv-price-block">
+              <div class="srv-price-label">Création · Paiement unique</div>
+              <div><span class="srv-price-amount">349 €</span> <span class="srv-price-suffix">HT</span></div>
+              <div class="srv-price-delivery">⏱ Livraison 5-7 jours</div>
+            </div>
+            <a href="contact.html" class="btn btn-primary" style="font-size:13px;padding:11px 20px">Démarrer →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="srv-full reveal">
+        <div class="srv-head">
+          <div class="srv-head-top"><div class="srv-head-icon">🔔</div></div>
+          <div class="srv-head-name">Système de Relance Auto</div>
+          <div class="srv-head-desc">Un prospect silencieux depuis 3 jours ? Des relances personnalisées partent automatiquement au bon moment. Plus aucun lead perdu.</div>
+        </div>
+        <div class="srv-body">
+          <ul class="srv-features">
+            <li><span class="chk">✓</span>Détection automatique des prospects inactifs</li>
+            <li><span class="chk">✓</span>Relances rédigées par ChatGPT</li>
+            <li><span class="chk">✓</span>Séquence J+3, J+7, J+14</li>
+            <li><span class="chk">✓</span>Arrêt automatique si réponse reçue</li>
+            <li><span class="chk">✓</span>Rapport mensuel des relances</li>
+          </ul>
+          <div class="srv-pricing">
+            <div class="srv-price-block">
+              <div class="srv-price-label">Création · Paiement unique</div>
+              <div><span class="srv-price-amount">249 €</span> <span class="srv-price-suffix">HT</span></div>
+              <div class="srv-price-delivery">⏱ Livraison 3-5 jours</div>
+            </div>
+            <a href="contact.html" class="btn btn-outline" style="font-size:13px;padding:11px 20px">Démarrer →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="srv-full reveal">
+        <div class="srv-head">
+          <div class="srv-head-top"><div class="srv-head-icon">🎯</div></div>
+          <div class="srv-head-name">Scoring de Prospects IA</div>
+          <div class="srv-head-desc">Chaque nouvelle demande est scorée par ChatGPT (chaud/tiède/froid). Vos agents savent en un coup d'œil où concentrer leur énergie.</div>
+        </div>
+        <div class="srv-body">
+          <ul class="srv-features">
+            <li><span class="chk">✓</span>Analyse IA de chaque demande entrante</li>
+            <li><span class="chk">✓</span>Score automatique sur 10 + résumé</li>
+            <li><span class="chk">✓</span>Alerte prioritaire pour les leads chauds</li>
+            <li><span class="chk">✓</span>Intégration Google Sheets ou Airtable</li>
+            <li><span class="chk">✓</span>🇧🇪 Quasi exclusif en Belgique</li>
+          </ul>
+          <div class="srv-pricing">
+            <div class="srv-price-block">
+              <div class="srv-price-label">Création · Paiement unique</div>
+              <div><span class="srv-price-amount">399 €</span> <span class="srv-price-suffix">HT</span></div>
+              <div class="srv-price-delivery">⏱ Livraison 7-10 jours</div>
+            </div>
+            <a href="contact.html" class="btn btn-outline" style="font-size:13px;padding:11px 20px">Démarrer →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAINTENANCE -->
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">02 — Maintenance & suivi</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">On reste là après la livraison</h2>
+    </div>
+    <div class="maint-grid" style="margin-bottom:80px">
+      <div class="maint-full reveal">
+        <div class="maint-full-icon">🔄</div>
+        <div>
+          <div class="maint-full-title">Abonnement Mensuel</div>
+          <div class="maint-full-desc">Maintenance complète, mises à jour, corrections et support prioritaire. Idéal pour être 100% tranquille.</div>
+          <div><span class="maint-full-price">79 €</span> <span class="maint-full-freq">/ mois</span></div>
+          <ul class="maint-perks">
+            <li><span class="chk">✓</span>Corrections illimitées</li>
+            <li><span class="chk">✓</span>Mises à jour proactives</li>
+            <li><span class="chk">✓</span>Support WhatsApp prioritaire</li>
+          </ul>
+        </div>
+      </div>
+      <div class="maint-full reveal">
+        <div class="maint-full-icon">🛠</div>
+        <div>
+          <div class="maint-full-title">Intervention Ponctuelle</div>
+          <div class="maint-full-desc">Une modification spécifique, une correction ou une amélioration à la demande. Facturation à l'heure.</div>
+          <div><span class="maint-full-price">45 €</span> <span class="maint-full-freq">/ heure</span></div>
+          <ul class="maint-perks">
+            <li><span class="chk">✓</span>Devis gratuit avant intervention</li>
+            <li><span class="chk">✓</span>Paiement après livraison</li>
+            <li><span class="chk">✓</span>Sans engagement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PACKS -->
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">03 — Packs combinés</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,36px)">Plus vous prenez, plus vous économisez</h2>
+    </div>
+    <div class="packs-grid" style="margin-bottom:80px">
+
+      <div class="pack-full reveal">
+        <div class="pack-full-head">
+          <div class="pack-full-badge"><div class="pack-full-name">🚀 Pack Starter</div></div>
+          <div class="pack-full-tagline">Pour tester l'automatisation</div>
+          <div class="pack-full-price">299 €</div>
+          <div class="pack-full-original">Au lieu de 548 €</div>
+          <div class="pack-full-save">💰 -45% · Économie de 249 €</div>
+        </div>
+        <div class="pack-full-body">
+          <div class="pack-full-includes">Inclus</div>
+          <ul class="pack-full-features">
+            <li><span class="chk">✓</span>Répondeur Email IA</li>
+            <li><span class="chk">✓</span>Système de Relance Auto</li>
+            <li><span class="chk">✓</span>1 mois de maintenance offert</li>
+            <li><span class="chk">✓</span>Formation 1h incluse</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pack-full best reveal">
+        <div class="pack-full-head">
+          <div class="pack-full-badge">
+            <div class="pack-full-name">⚡ Pack Pro</div>
+            <div class="pack-full-tag">MEILLEUR CHOIX</div>
+          </div>
+          <div class="pack-full-tagline">Automatisation complète</div>
+          <div class="pack-full-price">549 €</div>
+          <div class="pack-full-original">Au lieu de 1 375 €</div>
+          <div class="pack-full-save">💰 -60% · Économie de 826 €</div>
+        </div>
+        <div class="pack-full-body">
+          <div class="pack-full-includes">Inclus</div>
+          <ul class="pack-full-features">
+            <li><span class="chk">✓</span>Les 4 services complets</li>
+            <li><span class="chk">✓</span>2 mois de maintenance offerts</li>
+            <li><span class="chk">✓</span>Formation 2h personnalisée</li>
+            <li><span class="chk">✓</span>Support WhatsApp direct</li>
+            <li><span class="chk">✓</span>1 ajustement offert à 3 mois</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pack-full reveal">
+        <div class="pack-full-head">
+          <div class="pack-full-badge"><div class="pack-full-name">🎯 Pack Devis+</div></div>
+          <div class="pack-full-tagline">Focus conversion prospects</div>
+          <div class="pack-full-price">449 €</div>
+          <div class="pack-full-original">Au lieu de 997 €</div>
+          <div class="pack-full-save">💰 -55% · Économie de 548 €</div>
+        </div>
+        <div class="pack-full-body">
+          <div class="pack-full-includes">Inclus</div>
+          <ul class="pack-full-features">
+            <li><span class="chk">✓</span>Générateur de Devis Auto</li>
+            <li><span class="chk">✓</span>Scoring de Prospects IA</li>
+            <li><span class="chk">✓</span>Système de Relance Auto</li>
+            <li><span class="chk">✓</span>1 mois de maintenance offert</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VS -->
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <span class="section-tag">04 — Pourquoi FlowState AI ?</span>
+    </div>
+    <div class="vs-box reveal">
+      <div class="vs-inner">
+        <div class="vs-col vs-them">
+          <div class="vs-col-title">Agences IA classiques</div>
+          <div class="vs-row"><span class="x">✗</span> 1 500 € – 5 000 € minimum</div>
+          <div class="vs-row"><span class="x">✗</span> Délais de 4 à 8 semaines</div>
+          <div class="vs-row"><span class="x">✗</span> Contrat 12 mois obligatoire</div>
+          <div class="vs-row"><span class="x">✗</span> Peu spécialisées immobilier</div>
+          <div class="vs-row"><span class="x">✗</span> Support lent et impersonnel</div>
+        </div>
+        <div class="vs-mid-text">VS</div>
+        <div class="vs-col vs-us">
+          <div class="vs-col-title">FlowState AI</div>
+          <div class="vs-row"><span class="chk">✓</span> 249 € – 799 € tout compris</div>
+          <div class="vs-row"><span class="chk">✓</span> Livraison en 3 à 10 jours</div>
+          <div class="vs-row"><span class="chk">✓</span> Sans engagement minimum</div>
+          <div class="vs-row"><span class="chk">✓</span> 100% spécialisé immobilier</div>
+          <div class="vs-row"><span class="chk">✓</span> Support direct WhatsApp</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo-icon">⚡</div>
+    <div style="font-family:var(--display);font-size:16px;font-weight:800;color:var(--white)">FlowState<span style="color:var(--blue2)">AI</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Accueil</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">À propos</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 FlowState AI · Belgique · contact@flowstate-ai.be</div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
